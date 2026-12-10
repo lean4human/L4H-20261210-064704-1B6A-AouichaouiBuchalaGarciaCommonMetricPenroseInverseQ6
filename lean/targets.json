@@ -24,6 +24,30 @@
           "value": "引理 2.8 给出代数恒等式 $TST=T$ 与 $STS=S$。本题问 $TS$ 与 $ST$ 能否在同一个内积下同时自伴。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifiers include zero operators, operators with kernel and infinite-dimensional spaces. There is no strictness or norm-equivalence condition.",
+        "correspondence": {
+          "conclusion": "For each such operator the statement asserts the existence of one positive-definite complex inner product satisfying the four Penrose conditions.",
+          "correspondence": "The target preserves each composition in the algebraic equations and expresses both symmetry conditions for every ordered pair of vectors.",
+          "definitions": "The alternating binomial sum for βₘ and the product test Tβₘ(T)=0 use the original adjoint. The prescribed candidate in Lemma 2.8 uses that same adjoint.",
+          "hypotheses": "The input is a complex Hilbert space and a bounded linear endomorphism with Tβ₂(T)=0. The natural-number lower bound at order two is automatic.",
+          "reviewer": "site-review-ZsZMXD2SGJYBIytD-K0Z1bKr05Xu202sTGZCtT-8DOg",
+          "scope": "The target fixes the affirmative question of the three paper authors. The cited TrureTuring result independently supplies a disproof of that whole assertion.",
+          "source_statement": "Question 6 of arXiv:2606.12865v1 asks whether the prescribed generalized inverse of a 2-partial isometry is its Moore–Penrose inverse in some inner product."
+        },
+        "dependencies": "The target uses Mathlib continuous linear maps, their original Hilbert adjoints, finite binomial sums and inner-product cores.",
+        "domains": "The original space is a complete complex inner-product space and the maps are continuous complex-linear endomorphisms. The witness is a core on the same vector space.",
+        "evidence": {
+          "audit_sha256": "4268b834ac0c31dcdc1b210521e50293902f853957bae3ac93d927839581f6ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "768afc810dbf7da63820dd93138fd09eaaa51563f23e6d4f447474b07fe55034"
+        },
+        "nonvacuity": "The zero and identity endomorphisms on a nonzero complex Hilbert space satisfy the source hypothesis and admit the original inner product as a witness.",
+        "preparer": "site-publication-4e45d7891ca3555d7e6f4831d69f566f0229c2a4",
+        "reviewer": "site-review-ZsZMXD2SGJYBIytD-K0Z1bKr05Xu202sTGZCtT-8DOg",
+        "source_sha256": "dbc92d27d87a1a88f4976e1c1bdcd94b247ed5bfac2c03a8b274d85df674f2b8",
+        "target_digest": "e9c112ddd9d386903930db0b87f515c20a646dba2fec85c3b9925dc175cc025f"
+      },
       "source": {
         "authors": [
           "Mohamed Amine Aouichaoui",
@@ -36,7 +60,7 @@
         "revision": "4e45d7891ca3555d7e6f4831d69f566f0229c2a4",
         "sha256": "dbc92d27d87a1a88f4976e1c1bdcd94b247ed5bfac2c03a8b274d85df674f2b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9c112ddd9d386903930db0b87f515c20a646dba2fec85c3b9925dc175cc025f"
     }
   }
