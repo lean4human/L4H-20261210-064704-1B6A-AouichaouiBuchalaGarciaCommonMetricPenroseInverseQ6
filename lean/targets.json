@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-064704-1B6A-AouichaouiBuchalaGarciaCommonMetricPenroseInverseQ6",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H$ be a complex Hilbert space and let $T\\in\\mathcal{B}(H)$ be a bounded linear operator. Write $T^*$ for its adjoint in the original inner product. Assume $T$ is a 2-partial isometry, meaning\n$$\nT\\beta_2(T)=0,\\qquad \\beta_2(T)=I-2T^*T+(T^*)^2T^2.\n$$\nSet $S=2T^*-(T^*)^2T$. Must there exist a positive-definite complex inner product $g$ on the underlying vector space of $H$ for which $S$ is the Moore–Penrose inverse of $T$? The same $g$ must satisfy the four Penrose conditions\n$$\nTST=T,\\qquad STS=S,\n$$\nand, for all $x,y\\in H$,\n$$\n\\begin{aligned}\ng(TSx,y)&=g(x,TSy),\\\\\ng(STx,y)&=g(x,STy).\n\\end{aligned}\n$$",
+          "title": "Aouichaoui–Buchała–Garcia Question 6 on the Moore–Penrose inverse of a 2-partial isometry",
+          "value": "Lemma 2.8 supplies the algebraic identities $TST=T$ and $STS=S$. The question asks whether $TS$ and $ST$ can both be self-adjoint in a single inner product."
+        },
+        "zh": {
+          "statement": "设 $H$ 为复希尔伯特空间，$T\\in\\mathcal{B}(H)$ 为有界线性算子，$T^*$ 表示 $T$ 关于原内积的伴随。假设 $T$ 是 2-部分等距算子，即\n$$\nT\\beta_2(T)=0,\\qquad \\beta_2(T)=I-2T^*T+(T^*)^2T^2.\n$$\n令 $S=2T^*-(T^*)^2T$。在 $H$ 的底层复向量空间上，是否总存在一个正定复内积 $g$，使 $S$ 成为 $T$ 的 Moore–Penrose 逆？同一个 $g$ 须满足四个 Penrose 条件\n$$\nTST=T,\\qquad STS=S,\n$$\n且对所有 $x,y\\in H$，有\n$$\n\\begin{aligned}\ng(TSx,y)&=g(x,TSy),\\\\\ng(STx,y)&=g(x,STy).\n\\end{aligned}\n$$",
+          "title": "Aouichaoui–Buchała–Garcia 问题 6：2-部分等距算子的 Moore–Penrose 逆",
+          "value": "引理 2.8 给出代数恒等式 $TST=T$ 与 $STS=S$。本题问 $TS$ 与 $ST$ 能否在同一个内积下同时自伴。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohamed Amine Aouichaoui",
+          "Michał Buchała",
+          "Stephan Ramon Garcia"
+        ],
+        "locator": "§6 “Further research”, Question 6 and the preceding paragraph, p. 17.",
+        "path": "README.md",
+        "prior_credit": "The paper establishes the two algebraic generalized-inverse identities in Lemma 2.8. TrureTuring formalizes a two-dimensional counterexample to Question 6 in the cited fixed declaration result, which rules out every common positive-definite inner product for that example.",
+        "revision": "4e45d7891ca3555d7e6f4831d69f566f0229c2a4",
+        "sha256": "dbc92d27d87a1a88f4976e1c1bdcd94b247ed5bfac2c03a8b274d85df674f2b8"
+      },
+      "state": "preparing",
+      "target_digest": "e9c112ddd9d386903930db0b87f515c20a646dba2fec85c3b9925dc175cc025f"
+    }
+  }
 }
