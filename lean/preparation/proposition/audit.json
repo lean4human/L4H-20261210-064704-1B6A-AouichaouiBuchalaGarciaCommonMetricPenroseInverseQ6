@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifiers cover finite and infinite dimension, and the target also admits the zero Hilbert space.",
+      "clause": "original-hilbert-space",
+      "conclusion": "The existential witness acts on the same H. Its position after T allows the inner product to depend on the operator.",
+      "definitions": "A complex Hilbert space supplies the normed additive group, complex inner-product space and complete-space instances in scope.",
+      "dependencies": "Bounded linear endomorphisms are represented by Mathlib continuous linear maps for the original norm and complex action.",
+      "hypotheses": "The paper’s ambient convention supplies the norm and adjoint. The order-two test then filters the endomorphisms of the space.",
+      "nonvacuity": "The standard complex line is an allowed nonzero space, and its identity endomorphism satisfies the order-two hypothesis.",
+      "quantifiers": "The proposition ranges over a space, its original structure instances and every continuous complex-linear endomorphism of that space.",
+      "scope_and_credit": "The original space and adjoint conventions are those of Aouichaoui, Buchała and Garcia in §1.1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis permits both β₂(T)=0 and β₂(T)≠0. No strictness condition at order two enters the implication.",
+      "clause": "two-partial-isometry",
+      "conclusion": "The target uses the order-two product equality as the antecedent of the existential assertion for the prescribed inverse.",
+      "definitions": "At m=2 the coefficients are 1, −2 and 1. The factors are the identity, the adjoint times T, and the adjoint squared times T squared.",
+      "dependencies": "The sum uses Finset.range, Nat.choose and the Mathlib adjoint. Its specialization is the displayed expansion.",
+      "hypotheses": "The operator T multiplies beta on the left and the product equals the zero operator. The lower bound 1≤2 holds automatically.",
+      "nonvacuity": "For T=0 the left factor makes the product zero. For the identity the alternating coefficients sum to zero.",
+      "quantifiers": "The hypothesis is tested for every quantified T at the fixed order m=2. The sum runs over k from zero through m.",
+      "scope_and_credit": "The alternating sum and the defining product occur in §2 of the source. Question 6 fixes the order to two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expression is defined for zero and singular operators because it uses scalar multiplication, powers and composition.",
+      "clause": "prescribed-inverse",
+      "conclusion": "The existential proposition passes candidateInverse T to penroseIn as its inverse argument, as prescribed by the paper.",
+      "definitions": "The coefficients of candidateInverse are 2 and −1. Its second term composes the square of the original adjoint with T.",
+      "dependencies": "Mathlib supplies ContinuousLinearMap.adjoint on the original Hilbert space and the ring operations on its endomorphisms.",
+      "hypotheses": "The definition takes the original complete inner-product structure already in scope for T as a bounded endomorphism.",
+      "nonvacuity": "The zero operator satisfies the hypothesis and its candidate is zero, so this expression is meaningful on a singular input.",
+      "quantifiers": "Each qualifying T determines a single S. Only the inner-product core g is chosen in the existential conclusion.",
+      "scope_and_credit": "Question 6 states the order-two expression explicitly. Lemma 2.8 gives the general candidate as a generalized inverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The core allows the original form and any other positive-definite form on the vector space, including ones with inequivalent norms.",
+      "clause": "common-inner-product",
+      "conclusion": "A single core is passed to penroseIn and both pointwise symmetry equations use its inner pairing.",
+      "definitions": "An InnerProductSpace.Core supplies a positive-definite complex inner product on the same underlying complex vector space.",
+      "dependencies": "The original norm types the continuous linear maps. The core contributes its inner pairing independently of that norm.",
+      "hypotheses": "The original order-two test imposes no compatibility constraint on the inner product g chosen in the conclusion.",
+      "nonvacuity": "For T=0 the original inner product gives a witness. Both operator compositions are zero and are symmetric in that form.",
+      "quantifiers": "The existential witness is bound inside the implication for each choice of original space and qualifying operator T.",
+      "scope_and_credit": "The last paragraph of §6 and Question 6 introduce the inner product as the existential choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equalities allow singular operators with a generalized inverse, including the zero operator with zero candidate.",
+      "clause": "algebraic-penrose-identities",
+      "conclusion": "The two equalities record the algebraic Penrose conditions alongside the two symmetry conditions on the chosen core.",
+      "definitions": "The first two conjuncts compose T, S, T to obtain T and compose S, T, S to obtain S, in the stated order.",
+      "dependencies": "The equations use composition and equality of Mathlib continuous linear endomorphisms independently of g.",
+      "hypotheses": "Lemma 2.8 supplies both equalities under the m-partial-isometry condition, specialized here to order two.",
+      "nonvacuity": "The pair T=S=0 satisfies both algebraic equations on any original Hilbert space, including a nonzero one.",
+      "quantifiers": "The two operator equalities apply to the given T and its prescribed S for every instance of the universal assertion.",
+      "scope_and_credit": "The paper proves both conditions in Lemma 2.8, p. 4, and restates them before Question 6 for the order-two candidate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equations also apply to zero or identity compositions and use the pairing even when the norm induced by g is incomplete.",
+      "clause": "simultaneous-self-adjointness",
+      "conclusion": "The two conjuncts express simultaneous self-adjointness in g and complete the four Penrose conditions.",
+      "definitions": "The two equations move TS and ST respectively from the first argument to the second argument of the same pairing g.inner.",
+      "dependencies": "The pointwise formulation uses the pairing of the chosen core and the action of the two continuous operator compositions.",
+      "hypotheses": "The compositions use the original T and fixed candidate S. The choice of g comes after the original order-two test.",
+      "nonvacuity": "For T=0 both identities hold in the original inner product. For general T the two equations constrain the same form.",
+      "quantifiers": "Both equations hold for every ordered pair x and y in H after the single positive-definite inner product has been chosen.",
+      "scope_and_credit": "The paper gives ST symmetry in the original product and an example of TS asymmetry there. Question 6 asks about a common form.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "768afc810dbf7da63820dd93138fd09eaaa51563f23e6d4f447474b07fe55034",
+  "repository": "lean4human/L4H-20261210-064704-1B6A-AouichaouiBuchalaGarciaCommonMetricPenroseInverseQ6",
+  "reviewer_operation": "site-review-ZsZMXD2SGJYBIytD-K0Z1bKr05Xu202sTGZCtT-8DOg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the complex Hilbert-space domain in §1.1, the order-two hypothesis in §2, the prescribed inverse from Lemma 2.8 and Question 6, the existential choice of a single inner product, and all four Penrose conditions. The paper supplies the two algebraic identities and the original question. The fixed upstream claim and result identify the same affirmative proposition and its negation respectively.",
+  "source_digest": "dbc92d27d87a1a88f4976e1c1bdcd94b247ed5bfac2c03a8b274d85df674f2b8",
+  "target_id": "proposition"
+}
