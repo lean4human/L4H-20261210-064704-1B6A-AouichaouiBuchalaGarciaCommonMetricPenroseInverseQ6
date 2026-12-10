@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be a complex Hilbert space and let $T\\in\\mathcal{B}(H)$ be a bounded linear operator. Write $T^*$ for its adjoint in the original inner product. Assume $T$ is a 2-partial isometry, meaning",
+      "id": "original-hilbert-space",
+      "lean_fragment": "  ∀ (H : Type) [_originalNorm : NormedAddCommGroup H]\n    [_originalInner : InnerProductSpace ℂ H] [_originalComplete : CompleteSpace H],\n    ∀ T : H →L[ℂ] H, ABGQuestion6.IsMPartialIsometry 2 T →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT\\beta_2(T)=0,\\qquad \\beta_2(T)=I-2T^*T+(T^*)^2T^2.\n$$",
+      "id": "two-partial-isometry",
+      "lean_fragment": "noncomputable def ABGQuestion6.beta {H : Type} [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] [CompleteSpace H]\n    (m : ℕ) (T : H →L[ℂ] H) : H →L[ℂ] H :=\n  ∑ k ∈ Finset.range (m + 1),\n    (((-1 : ℂ) ^ (m - k)) * (Nat.choose m k : ℂ)) •\n      ((ContinuousLinearMap.adjoint T) ^ k * T ^ k)\n\nnoncomputable def ABGQuestion6.IsMPartialIsometry {H : Type} [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] [CompleteSpace H]\n    (m : ℕ) (T : H →L[ℂ] H) : Prop :=\n  1 ≤ m ∧ T * ABGQuestion6.beta m T = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $S=2T^*-(T^*)^2T$. Must there exist a positive-definite complex inner product $g$ on the underlying vector space of $H$ for which $S$ is the Moore–Penrose inverse of $T$? The same $g$ must satisfy the four Penrose conditions",
+      "id": "prescribed-inverse",
+      "lean_fragment": "noncomputable def ABGQuestion6.candidateInverse {H : Type} [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] [CompleteSpace H]\n    (T : H →L[ℂ] H) : H →L[ℂ] H :=\n  (2 : ℂ) • ContinuousLinearMap.adjoint T -\n    (ContinuousLinearMap.adjoint T) ^ 2 * T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The original Hilbert structure determines $\\beta_2(T)$ and $S$. The inner product $g$ may depend on $T$. Any positive-definite complex inner product on the same vector space is allowed.",
+      "id": "common-inner-product",
+      "lean_fragment": "    ∀ T : H →L[ℂ] H, ABGQuestion6.IsMPartialIsometry 2 T →\n      ∃ g : InnerProductSpace.Core ℂ H, ABGQuestion6.penroseIn g T (ABGQuestion6.candidateInverse T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $S=2T^*-(T^*)^2T$. Must there exist a positive-definite complex inner product $g$ on the underlying vector space of $H$ for which $S$ is the Moore–Penrose inverse of $T$? The same $g$ must satisfy the four Penrose conditions\n$$\nTST=T,\\qquad STS=S,\n$$",
+      "id": "algebraic-penrose-identities",
+      "lean_fragment": "    (g : InnerProductSpace.Core ℂ H) (T S : H →L[ℂ] H) : Prop :=\n  T * S * T = T ∧ S * T * S = S ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and, for all $x,y\\in H$,\n$$\n\\begin{aligned}\ng(TSx,y)&=g(x,TSy),\\\\\ng(STx,y)&=g(x,STy).\n\\end{aligned}\n$$",
+      "id": "simultaneous-self-adjointness",
+      "lean_fragment": "    (∀ x y : H, g.inner ((T * S) x) y = g.inner x ((T * S) y)) ∧\n    (∀ x y : H, g.inner ((S * T) x) y = g.inner x ((S * T) y))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e45d7891ca3555d7e6f4831d69f566f0229c2a4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the inverse using the original Hilbert adjoint and expresses the four Penrose conditions relative to a single inner-product core.",
+      "credit": "Mohamed Amine Aouichaoui, Michał Buchała and Stephan Ramon Garcia pose Question 6 and establish Lemma 2.8. TrureTuring supplies the separate formal refutation in the fixed declaration result.",
+      "motivation": "Lemma 2.8 supplies a generalized inverse for a 2-partial isometry. Question 6 asks whether both resulting idempotents can be made self-adjoint in one inner product.",
+      "statement": "Let $H$ be a complex Hilbert space and let $T\\in\\mathcal{B}(H)$ be a bounded linear operator. Write $T^*$ for its adjoint in the original inner product. Assume $T$ is a 2-partial isometry, meaning\n$$\nT\\beta_2(T)=0,\\qquad \\beta_2(T)=I-2T^*T+(T^*)^2T^2.\n$$\nSet $S=2T^*-(T^*)^2T$. Must there exist a positive-definite complex inner product $g$ on the underlying vector space of $H$ for which $S$ is the Moore–Penrose inverse of $T$? The same $g$ must satisfy the four Penrose conditions\n$$\nTST=T,\\qquad STS=S,\n$$\nand, for all $x,y\\in H$,\n$$\n\\begin{aligned}\ng(TSx,y)&=g(x,TSy),\\\\\ng(STx,y)&=g(x,STy).\n\\end{aligned}\n$$",
+      "title": "Aouichaoui–Buchała–Garcia Question 6 on the Moore–Penrose inverse of a 2-partial isometry"
+    },
+    "zh": {
+      "contribution": "Lean 用原希尔伯特空间的伴随固定候选逆，并用同一个复内积核明确表达两条代数等式和两条自伴性条件。",
+      "credit": "Mohamed Amine Aouichaoui、Michał Buchała 与 Stephan Ramon Garcia 提出第 6 问并证明引理 2.8。TrureTuring 的固定声明 result 给出独立的形式化否证。",
+      "motivation": "引理 2.8 为 2-部分等距算子给出指定的广义逆。第 6 问追问两个相关的幂等算子能否在同一个内积下同时自伴。",
+      "statement": "设 $H$ 为复希尔伯特空间，$T\\in\\mathcal{B}(H)$ 为有界线性算子，$T^*$ 表示 $T$ 关于原内积的伴随。假设 $T$ 是 2-部分等距算子，即\n$$\nT\\beta_2(T)=0,\\qquad \\beta_2(T)=I-2T^*T+(T^*)^2T^2.\n$$\n令 $S=2T^*-(T^*)^2T$。在 $H$ 的底层复向量空间上，是否总存在一个正定复内积 $g$，使 $S$ 成为 $T$ 的 Moore–Penrose 逆？同一个 $g$ 须满足四个 Penrose 条件\n$$\nTST=T,\\qquad STS=S,\n$$\n且对所有 $x,y\\in H$，有\n$$\n\\begin{aligned}\ng(TSx,y)&=g(x,TSy),\\\\\ng(STx,y)&=g(x,STy).\n\\end{aligned}\n$$",
+      "title": "Aouichaoui–Buchała–Garcia 问题 6：2-部分等距算子的 Moore–Penrose 逆"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-064704-1B6A-AouichaouiBuchalaGarciaCommonMetricPenroseInverseQ6",
+  "review_scope": {
+    "boundary_cases": "The quantifiers include zero operators, operators with kernel and infinite-dimensional spaces. There is no strictness or norm-equivalence condition.",
+    "correspondence": {
+      "conclusion": "For each such operator the statement asserts the existence of one positive-definite complex inner product satisfying the four Penrose conditions.",
+      "correspondence": "The target preserves each composition in the algebraic equations and expresses both symmetry conditions for every ordered pair of vectors.",
+      "definitions": "The alternating binomial sum for βₘ and the product test Tβₘ(T)=0 use the original adjoint. The prescribed candidate in Lemma 2.8 uses that same adjoint.",
+      "hypotheses": "The input is a complex Hilbert space and a bounded linear endomorphism with Tβ₂(T)=0. The natural-number lower bound at order two is automatic.",
+      "reviewer": "site-review-ZsZMXD2SGJYBIytD-K0Z1bKr05Xu202sTGZCtT-8DOg",
+      "scope": "The target fixes the affirmative question of the three paper authors. The cited TrureTuring result independently supplies a disproof of that whole assertion.",
+      "source_statement": "Question 6 of arXiv:2606.12865v1 asks whether the prescribed generalized inverse of a 2-partial isometry is its Moore–Penrose inverse in some inner product."
+    },
+    "dependencies": "The target uses Mathlib continuous linear maps, their original Hilbert adjoints, finite binomial sums and inner-product cores.",
+    "domains": "The original space is a complete complex inner-product space and the maps are continuous complex-linear endomorphisms. The witness is a core on the same vector space.",
+    "nonvacuity": "The zero and identity endomorphisms on a nonzero complex Hilbert space satisfy the source hypothesis and admit the original inner product as a witness.",
+    "preparer": "site-publication-4e45d7891ca3555d7e6f4831d69f566f0229c2a4",
+    "reviewer": "site-review-ZsZMXD2SGJYBIytD-K0Z1bKr05Xu202sTGZCtT-8DOg",
+    "source_sha256": "dbc92d27d87a1a88f4976e1c1bdcd94b247ed5bfac2c03a8b274d85df674f2b8",
+    "target_digest": "e9c112ddd9d386903930db0b87f515c20a646dba2fec85c3b9925dc175cc025f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohamed Amine Aouichaoui",
+      "Michał Buchała",
+      "Stephan Ramon Garcia"
+    ],
+    "locator": "§6 “Further research”, Question 6 and the preceding paragraph, p. 17.",
+    "path": "README.md",
+    "prior_credit": "The paper establishes the two algebraic generalized-inverse identities in Lemma 2.8. TrureTuring formalizes a two-dimensional counterexample to Question 6 in the cited fixed declaration result, which rules out every common positive-definite inner product for that example.",
+    "revision": "4e45d7891ca3555d7e6f4831d69f566f0229c2a4",
+    "sha256": "dbc92d27d87a1a88f4976e1c1bdcd94b247ed5bfac2c03a8b274d85df674f2b8"
+  },
+  "source_digest": "dbc92d27d87a1a88f4976e1c1bdcd94b247ed5bfac2c03a8b274d85df674f2b8",
+  "sources": {
+    "README.md": {
+      "sha256": "dbc92d27d87a1a88f4976e1c1bdcd94b247ed5bfac2c03a8b274d85df674f2b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.Adjoint\n\nopen scoped BigOperators\n\nnoncomputable def ABGQuestion6.beta {H : Type} [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] [CompleteSpace H]\n    (m : ℕ) (T : H →L[ℂ] H) : H →L[ℂ] H :=\n  ∑ k ∈ Finset.range (m + 1),\n    (((-1 : ℂ) ^ (m - k)) * (Nat.choose m k : ℂ)) •\n      ((ContinuousLinearMap.adjoint T) ^ k * T ^ k)\n\nnoncomputable def ABGQuestion6.IsMPartialIsometry {H : Type} [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] [CompleteSpace H]\n    (m : ℕ) (T : H →L[ℂ] H) : Prop :=\n  1 ≤ m ∧ T * ABGQuestion6.beta m T = 0\n\nnoncomputable def ABGQuestion6.candidateInverse {H : Type} [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] [CompleteSpace H]\n    (T : H →L[ℂ] H) : H →L[ℂ] H :=\n  (2 : ℂ) • ContinuousLinearMap.adjoint T -\n    (ContinuousLinearMap.adjoint T) ^ 2 * T\n\ndef ABGQuestion6.penroseIn {H : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]\n    (g : InnerProductSpace.Core ℂ H) (T S : H →L[ℂ] H) : Prop :=\n  T * S * T = T ∧ S * T * S = S ∧\n    (∀ x y : H, g.inner ((T * S) x) y = g.inner x ((T * S) y)) ∧\n    (∀ x y : H, g.inner ((S * T) x) y = g.inner x ((S * T) y))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (H : Type) [_originalNorm : NormedAddCommGroup H]\n    [_originalInner : InnerProductSpace ℂ H] [_originalComplete : CompleteSpace H],\n    ∀ T : H →L[ℂ] H, ABGQuestion6.IsMPartialIsometry 2 T →\n      ∃ g : InnerProductSpace.Core ℂ H, ABGQuestion6.penroseIn g T (ABGQuestion6.candidateInverse T)\n",
+    "state": "preparing",
+    "target_digest": "e9c112ddd9d386903930db0b87f515c20a646dba2fec85c3b9925dc175cc025f"
+  },
+  "target_id": "proposition"
+}
